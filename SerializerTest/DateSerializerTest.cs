@@ -26,10 +26,10 @@ namespace SerializerTest
             var response = TiberHealth.Serializer.FormDataSerializer.Serialize(request) as MultipartFormDataContent;
             Assert.NotNull(response);
 
-            var formattedDateTest = await response.Single(item => item.Headers.ContentDisposition.Name == "\"formatted-date\"").ReadAsStringAsync();
+            var formattedDateTest = await response.Single(item => item.Headers.ContentDisposition.Name == "formatted-date").ReadAsStringAsync();
             Assert.AreEqual(formattedDateTime.ToString(testFormat), formattedDateTest);
 
-            var normalDateTest = await response.Single(item => item.Headers.ContentDisposition.Name == "\"normal-date\"").ReadAsStringAsync();
+            var normalDateTest = await response.Single(item => item.Headers.ContentDisposition.Name == "normal-date").ReadAsStringAsync();
             Assert.AreNotEqual(normalDateTime.ToString(testFormat), normalDateTest);
             Assert.AreEqual(normalDateTime.ToString(defaultFormat), normalDateTest);
 
@@ -41,10 +41,10 @@ namespace SerializerTest
 
             Assert.IsNotNull(globalDateFormatResponse);
 
-            var formattedDateTest2 = await globalDateFormatResponse.Single(item => item.Headers.ContentDisposition.Name == "\"formatted-date\"").ReadAsStringAsync();
+            var formattedDateTest2 = await globalDateFormatResponse.Single(item => item.Headers.ContentDisposition.Name == "formatted-date").ReadAsStringAsync();
             Assert.AreEqual(formattedDateTime.ToString(testFormat), formattedDateTest2);
 
-            var normalDateTest2 = await globalDateFormatResponse.Single(item => item.Headers.ContentDisposition.Name == "\"normal-date\"").ReadAsStringAsync();
+            var normalDateTest2 = await globalDateFormatResponse.Single(item => item.Headers.ContentDisposition.Name == "normal-date").ReadAsStringAsync();
             Assert.AreNotEqual(normalDateTime.ToString(testFormat), normalDateTest2);
             Assert.AreNotEqual(normalDateTime.ToString(defaultFormat), normalDateTest2);
             Assert.AreEqual(normalDateTime.ToString(globalFormat), normalDateTest2);

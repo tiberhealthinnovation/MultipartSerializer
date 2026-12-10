@@ -93,45 +93,45 @@ namespace SerializerTest
             Assert.AreEqual(expectedProperties.Count(), response.Count());
             Assert.IsFalse(response.Any(item => item.Headers.ContentDisposition == null));
 
-            Assert.IsFalse(response.Any(item => item.Headers.ContentDisposition.Name == "\"City\""));
+            Assert.IsFalse(response.Any(item => item.Headers.ContentDisposition.Name == "City"));
             Assert.IsNotNull(response.SingleOrDefault(item =>
-                item.Headers.ContentDisposition.Name == "\"StreetAddress\""));
+                item.Headers.ContentDisposition.Name == "StreetAddress"));
 
-            Assert.IsFalse(response.Any(item => item.Headers.ContentDisposition.Name == "\"Address\""));
-            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"LocalCity\""));
+            Assert.IsFalse(response.Any(item => item.Headers.ContentDisposition.Name == "Address"));
+            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "LocalCity"));
 
-            Assert.IsFalse(response.Any(item => item.Headers.ContentDisposition.Name == "\"State\""));
+            Assert.IsFalse(response.Any(item => item.Headers.ContentDisposition.Name == "State"));
             Assert.IsNotNull(response.SingleOrDefault(item =>
-                item.Headers.ContentDisposition.Name == "\"LocalState\""));
+                item.Headers.ContentDisposition.Name == "LocalState"));
 
-            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"File\""));
+            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "File"));
 
             foreach (var property in typeof(TestObject).GetProperties()
                 .Where(prop => prop.HasCustomAttribute<ExpectNotSentAttribute>()))
             {
                 Assert.IsNull(response.SingleOrDefault(item =>
-                    item.Headers.ContentDisposition.Name == $"\"{property.Name}\""));
+                    item.Headers.ContentDisposition.Name == property.Name));
             }
 
             Assert.IsAssignableFrom<ByteArrayContent>(response.SingleOrDefault(item =>
-                item.Headers.ContentDisposition.Name == "\"File\""));
+                item.Headers.ContentDisposition.Name == "File"));
 
-            var enumerationEnumTest = await response.Single(item => item.Headers.ContentDisposition.Name == "\"EnumEnumerationTest\"").ReadAsStringAsync();
+            var enumerationEnumTest = await response.Single(item => item.Headers.ContentDisposition.Name == "EnumEnumerationTest").ReadAsStringAsync();
             Assert.IsNotNull(enumerationEnumTest);
             Assert.IsNotEmpty(enumerationEnumTest);
             Assert.AreEqual("testValue1|peterpan", enumerationEnumTest);
 
-            var enumValue = await response.Single(item => item.Headers.ContentDisposition.Name == "\"EnumTest\"")
+            var enumValue = await response.Single(item => item.Headers.ContentDisposition.Name == "EnumTest")
                 .ReadAsStringAsync();
             Assert.AreEqual(2, int.Parse(enumValue));
 
-            var enumStringValue = await response.Single(item => item.Headers.ContentDisposition.Name == "\"EnumAsString\"").ReadAsStringAsync();
+            var enumStringValue = await response.Single(item => item.Headers.ContentDisposition.Name == "EnumAsString").ReadAsStringAsync();
             Assert.AreEqual("value3", enumStringValue);
 
-            var testEnumString = await response.Single(item => item.Headers.ContentDisposition.Name == "\"string-test-enum\"").ReadAsStringAsync();
+            var testEnumString = await response.Single(item => item.Headers.ContentDisposition.Name == "string-test-enum").ReadAsStringAsync();
             Assert.AreEqual("peterpan", testEnumString);
 
-            var testfile = response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"Testfile\"");
+            var testfile = response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "Testfile");
             Assert.IsNotNull(testfile);
             Assert.AreEqual("TestFile2.json", testfile.Headers.ContentDisposition.FileName);
             Assert.AreEqual(MediaTypeHeaderValue.Parse("text/json"), testfile.Headers.ContentType);
@@ -164,7 +164,7 @@ namespace SerializerTest
             var response = TiberHealth.Serializer.FormDataSerializer.Serialize(request) as MultipartFormDataContent;
 
             var Testfile =
-                response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"SingleFileTest\"");
+                response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "SingleFileTest");
             Assert.IsNotNull(Testfile);
 
             Assert.IsInstanceOf<ByteArrayContent>(Testfile);
@@ -190,7 +190,7 @@ namespace SerializerTest
             var response = TiberHealth.Serializer.FormDataSerializer.Serialize(request) as MultipartFormDataContent;
             Assert.IsNotNull(response);
 
-            var Testfile = response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"TestElement\"");
+            var Testfile = response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "TestElement");
             Assert.IsNotNull(Testfile);
 
             Assert.IsInstanceOf<ByteArrayContent>(Testfile);
@@ -215,11 +215,11 @@ namespace SerializerTest
             Assert.IsNotNull(response);
 
             var testPart =
-                response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"ShouldBeIncluded\"");
+                response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "ShouldBeIncluded");
             Assert.IsNotNull(testPart);
 
             var testPart2 =
-                response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"AlsoIncluded\"");
+                response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "AlsoIncluded");
             Assert.IsNotNull(testPart2);
         }
 
@@ -269,7 +269,7 @@ namespace SerializerTest
             Assert.AreEqual(expectedCount, response.Count());
 
             Assert.AreEqual(request.Files.Count(), response.Where(item =>
-                    item.Headers.ContentDisposition.Name == "\"FilePart[]\"" &&
+                    item.Headers.ContentDisposition.Name == "FilePart[]" &&
                     new Regex("file\\d.txt").IsMatch(item.Headers.ContentDisposition.FileName)
                 )
                 .Count()
@@ -277,12 +277,12 @@ namespace SerializerTest
 
             Assert.AreEqual(
                 request.StringArray.Length,
-                response.Where(item => item.Headers.ContentDisposition.Name == "\"StringArray[]\"").Count()
+                response.Where(item => item.Headers.ContentDisposition.Name == "StringArray[]").Count()
             );
 
             Assert.AreEqual(
                 request.IntArray.Length,
-                response.Where(item => item.Headers.ContentDisposition.Name == "\"Id[]\"").Count()
+                response.Where(item => item.Headers.ContentDisposition.Name == "Id[]").Count()
             );
         }
 
@@ -304,13 +304,13 @@ namespace SerializerTest
             var response = TiberHealth.Serializer.FormDataSerializer.Serialize(request) as MultipartFormDataContent;
             Assert.IsNotNull(response);
             
-            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"Field1\""));
-            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"Field2\""));
-            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"Field3[Field3Field1]\""));
-            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "\"Field3[Field3Field2]\""));
+            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "Field1"));
+            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "Field2"));
+            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "Field3[Field3Field1]"));
+            Assert.IsNotNull(response.SingleOrDefault(item => item.Headers.ContentDisposition.Name == "Field3[Field3Field2]"));
             
-            Assert.AreEqual(0, response.Count(item => item.Headers.ContentDisposition.Name == "\"Field4[]\""));
-            Assert.AreEqual(request.field4.Length, response.Count(item => item.Headers.ContentDisposition.Name == "\"field4[]\""));
+            Assert.AreEqual(0, response.Count(item => item.Headers.ContentDisposition.Name == "Field4[]"));
+            Assert.AreEqual(request.field4.Length, response.Count(item => item.Headers.ContentDisposition.Name == "field4[]"));
         }
 
         public class NullableTestObject
@@ -330,10 +330,10 @@ namespace SerializerTest
             var response = TiberHealth.Serializer.FormDataSerializer.Serialize(request) as MultipartFormDataContent;
             Assert.IsNotNull(response);
            
-            Assert.IsNull(response.FirstOrDefault(item => item.Headers.ContentDisposition.Name == "\"NullDate\""));
+            Assert.IsNull(response.FirstOrDefault(item => item.Headers.ContentDisposition.Name == "NullDate"));
 
             var content =
-                response.FirstOrDefault(item => item.Headers.ContentDisposition.Name == "\"PopulatedNullableDate\"");
+                response.FirstOrDefault(item => item.Headers.ContentDisposition.Name == "PopulatedNullableDate");
             Assert.IsNotNull(content);
             var results = await content.ReadAsStringAsync();
             Assert.IsNotNull(results);

@@ -24,11 +24,11 @@ namespace SerializerTest
             var testObject = new TestClass();
 
             var defaultContext = FormDataSerializer.Serialize(testObject) as MultipartFormDataContent;
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"FieldA\""));
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"FieldB\""));
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"FieldC\""));
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"Field_D\""));
-            var defaultEnumValue = await defaultContext.Single(item => item.Headers.ContentDisposition.Name == "\"EnumField\"").ReadAsStringAsync();
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "FieldA"));
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "FieldB"));
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "FieldC"));
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "Field_D"));
+            var defaultEnumValue = await defaultContext.Single(item => item.Headers.ContentDisposition.Name == "EnumField").ReadAsStringAsync();
             Assert.IsNotNull(defaultEnumValue);
             Assert.AreEqual("ValueTwo", defaultEnumValue);
 
@@ -38,21 +38,21 @@ namespace SerializerTest
                 options.DefaultNameResolver = new PascalToSnakeResolver();
             }) as MultipartFormDataContent;
 
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"field_a\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"field_b\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"FieldC\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"Field_D\""));
-            var contextEnumValue = await context.Single(item => item.Headers.ContentDisposition.Name == "\"enum_field\"").ReadAsStringAsync();
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "field_a"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "field_b"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "FieldC"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "Field_D"));
+            var contextEnumValue = await context.Single(item => item.Headers.ContentDisposition.Name == "enum_field").ReadAsStringAsync();
             Assert.IsNotNull(contextEnumValue);
             Assert.AreEqual("ValueTwo", contextEnumValue);
 
             var enumContext = FormDataSerializer.Serialize(testObject, options => options.EnumNameResolver = new PascalToSnakeResolver()) as MultipartFormDataContent;
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"FieldA\""));
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"FieldB\""));
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"FieldC\""));
-            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "\"Field_D\""));
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "FieldA"));
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "FieldB"));
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "FieldC"));
+            Assert.True(defaultContext.Any(field => field.Headers.ContentDisposition.Name == "Field_D"));
 
-            var enumValue = await enumContext.Single(item => item.Headers.ContentDisposition.Name == "\"EnumField\"").ReadAsStringAsync();
+            var enumValue = await enumContext.Single(item => item.Headers.ContentDisposition.Name == "EnumField").ReadAsStringAsync();
             Assert.IsNotNull(enumValue);
             Assert.AreEqual("value_two", enumValue);
 
@@ -61,12 +61,12 @@ namespace SerializerTest
                 options.EnumNameResolver = new PascalToSnakeResolver();
                 options.DefaultNameResolver = options.EnumNameResolver;
             }) as MultipartFormDataContent;
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"field_a\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"field_b\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"FieldC\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"Field_D\""));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "field_a"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "field_b"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "FieldC"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "Field_D"));
 
-            var enumValue2 = await enumContext2.Single(item => item.Headers.ContentDisposition.Name == "\"enum_field\"").ReadAsStringAsync();
+            var enumValue2 = await enumContext2.Single(item => item.Headers.ContentDisposition.Name == "enum_field").ReadAsStringAsync();
             Assert.IsNotNull(enumValue2);
             Assert.AreEqual("value_two", enumValue2);
 

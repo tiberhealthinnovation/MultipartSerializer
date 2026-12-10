@@ -35,9 +35,9 @@ namespace SerializerTest
 
             Assert.AreEqual(3, context.Count());
 
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"favorite_drink\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"first_name\""));
-            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "\"LastName\""));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "favorite_drink"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "first_name"));
+            Assert.True(context.Any(field => field.Headers.ContentDisposition.Name == "LastName"));
         }
 
         [Test]
@@ -49,7 +49,7 @@ namespace SerializerTest
 
             Assert.AreEqual(3, concreteContext.Count());
 
-            Assert.True(concreteContext.Any(field => field.Headers.ContentDisposition.Name == "\"fav_drink\""));
+            Assert.True(concreteContext.Any(field => field.Headers.ContentDisposition.Name == "fav_drink"));
         }
         
     }
