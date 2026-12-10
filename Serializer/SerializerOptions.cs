@@ -1,6 +1,6 @@
-﻿namespace TiberHealth.Serializer
+namespace TiberHealth.Serializer
 {
-    internal class SerializerOptions : ISerializerOptions
+    internal sealed class SerializerOptions : ISerializerOptions
     {
         public string DefaultDateFormat { get; set; }
         public IContractNameResolver DefaultNameResolver { get; set; }

@@ -1,7 +1,7 @@
-﻿namespace TiberHealth.Serializer.Attributes
+namespace TiberHealth.Serializer.Attributes
 {
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Enum, AllowMultiple = false, Inherited = true)]
-    public class MultipartAttribute: Attribute, IMultipartAttribute
+    public class MultipartAttribute : Attribute, IMultipartAttribute
     {
         /// <summary>
         /// Name override for the property.
@@ -43,18 +43,18 @@
         /// </summary>
         public MultipartAttribute()
         {
-            this.EnumerationAsXsv = false;
-            this.EnumerationDelimiter = ",";
-            this.EnumAsString = false;
+            EnumerationAsXsv = false;
+            EnumerationDelimiter = ",";
+            EnumAsString = false;
         }
 
         /// <summary>
         /// Constructor to set he name field
         /// </summary>
         /// <param name="name">String value for the name of the part (null defaults to the property name)</param>
-        public MultipartAttribute(string name): this()
+        public MultipartAttribute(string name) : this()
         {
-            this.Name = name;
+            Name = name;
         }
     }
 }

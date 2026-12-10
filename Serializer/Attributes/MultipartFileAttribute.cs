@@ -1,10 +1,10 @@
-﻿namespace TiberHealth.Serializer.Attributes
+namespace TiberHealth.Serializer.Attributes
 {
     /// <summary>
     /// Identifies a class object that is a file. Class objects that are not identified 
     /// </summary>
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
-    public class MultipartFileAttribute: MultipartAttribute, IMultipartAttribute
+    public class MultipartFileAttribute : MultipartAttribute, IMultipartAttribute
     {
         public string FileName { get; set; }
         public string ContentType { get; set; }
@@ -12,42 +12,42 @@
         /// <summary>
         /// Main constructor
         /// </summary>
-        public MultipartFileAttribute(): this(null)
-        {}
+        public MultipartFileAttribute() : this(null)
+        { }
 
         /// <summary>
         /// constructor to set the name of the part
         /// </summary>
         /// <param name="name">String value to use as the name. (Null means to use the prop[erty name</param>
         // ReSharper disable once MemberCanBePrivate.Global
-        public MultipartFileAttribute(string name): base(name)
+        public MultipartFileAttribute(string name) : base(name)
         {
-            this.Value = "FileBytes";  // Default for value
+            Value = "FileBytes";  // Default for value
         }
 
         public byte[] GetFile<TSource>(TSource source)
         {
-            var byteProperty = source.GetType().GetProperty(this.Value ?? "FileBytes");
+            var byteProperty = source.GetType().GetProperty(Value ?? "FileBytes");
             if (byteProperty == null) return new byte[0];
 
             var value = byteProperty.GetValue(source) as byte[];
             return value ?? new byte[0];
         }
-        
-        internal void SetDisposition(object propertyValue,  HttpContentHeaders headers)
+
+        internal void SetDisposition(object propertyValue, HttpContentHeaders headers)
         {
             if (headers.ContentDisposition == null) return;
 
-            this.SetFileName(propertyValue, headers.ContentDisposition);
-            this.SetContentType(propertyValue, headers);
+            SetFileName(propertyValue, headers.ContentDisposition);
+            SetContentType(propertyValue, headers);
         }
 
-        private void SetFileName(object propertyValue, ContentDispositionHeaderValue contentDisposition ) =>
-            contentDisposition.FileName ??= this.GetField(this.FileName ?? nameof(this.FileName), propertyValue);
+        private void SetFileName(object propertyValue, ContentDispositionHeaderValue contentDisposition) =>
+            contentDisposition.FileName ??= GetField(FileName ?? nameof(FileName), propertyValue);
 
         private void SetContentType(object propertyValue, HttpContentHeaders headers)
         {
-            var mimeType = this.GetField(this.ContentType ?? nameof(this.ContentType), propertyValue, !string.IsNullOrWhiteSpace(this.ContentType));
+            var mimeType = GetField(ContentType ?? nameof(ContentType), propertyValue, !string.IsNullOrWhiteSpace(ContentType));
             if (string.IsNullOrWhiteSpace(mimeType)) return;
 
             try
@@ -67,7 +67,7 @@
             {
                 return defaultValue ? fieldName : null;
             }
-            
+
             return fieldProperty.GetValue(body)?.ToString();
         }
     }

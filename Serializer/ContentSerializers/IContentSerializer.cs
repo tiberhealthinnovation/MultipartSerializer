@@ -1,7 +1,7 @@
-﻿namespace TiberHealth.Serializer.ContentSerializers
+namespace TiberHealth.Serializer.ContentSerializers
 {
     public interface IContentSerializer
     {
-        string Name { get; }
+        public string Name { get; }
     }
 }

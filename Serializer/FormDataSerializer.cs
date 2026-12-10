@@ -11,16 +11,16 @@ namespace TiberHealth.Serializer
         /// <returns></returns>
         public static HttpContent Serialize<TBody>(TBody bodyObject, Action<ISerializerOptions> optionsFactory = null, string boundry = null) where TBody : class =>
             new FormDataSerializer<TBody>(bodyObject).Serialize(optionsFactory, boundry);
-     }
+    }
 
     public class FormDataSerializer<TBody> : SerializerBase<TBody>
-        where TBody: class
+        where TBody : class
     {
-        private ISerializerOptions SerializerOptions { get; set;  }
-        internal FormDataSerializer(TBody bodyObject): base(bodyObject) { }
+        private ISerializerOptions SerializerOptions { get; set; }
+        internal FormDataSerializer(TBody bodyObject) : base(bodyObject) { }
 
         protected override HttpContent[] Content() =>
-            new ClassSerializer<TBody>(this.Value, this.SerializerOptions).ToContent();
+            new ClassSerializer<TBody>(Value, SerializerOptions).ToContent();
 
         public HttpContent Serialize(Action<ISerializerOptions> serializerOptionsFactory = null, string boundary = null)
         {
@@ -28,11 +28,11 @@ namespace TiberHealth.Serializer
 
             if (serializerOptionsFactory != null)
             {
-                this.SerializerOptions = new SerializerOptions();
-                serializerOptionsFactory?.Invoke(this.SerializerOptions);
+                SerializerOptions = new SerializerOptions();
+                serializerOptionsFactory?.Invoke(SerializerOptions);
             }
 
-            this.ToContent()
+            ToContent()
                 .ToList()
                 .ForEach(item => form.Add(item));
 

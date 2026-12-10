@@ -1,4 +1,4 @@
-﻿namespace TiberHealth.Serializer.Exceptions
+namespace TiberHealth.Serializer.Exceptions
 {
     public class InvalidTypeException : GenericSerializationException
     {

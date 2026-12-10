@@ -1,7 +1,7 @@
-﻿namespace TiberHealth.Serializer
+namespace TiberHealth.Serializer
 {
     public interface ISerializer
     {
-        HttpContent[] ToContent();
+        public HttpContent[] ToContent();
     }
 }

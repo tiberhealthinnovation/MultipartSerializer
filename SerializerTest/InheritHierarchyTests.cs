@@ -2,16 +2,16 @@ namespace SerializerTest
 {
     public interface IClassA
     {
-        [Multipart("first_name")] string FirstName { get; }
-        string LastName { get; }
+        [Multipart("first_name")] public string FirstName { get; }
+        public string LastName { get; }
     }
 
     public interface IClassB : IClassA
     {
-        new string FirstName { get; }   // need to force a duplicate for testing
-        [Multipart("favorite_drink")] string FavoriteDrink { get; }
+        public new string FirstName { get; }   // need to force a duplicate for testing
+        [Multipart("favorite_drink")] public string FavoriteDrink { get; }
     }
-    public class ClassA: IClassA     
+    public class ClassA : IClassA
     {
         public string FirstName => "Bryan";
         public string LastName => "Lenihan";
@@ -21,15 +21,15 @@ namespace SerializerTest
     {
         [JsonProperty("fav_drink")] public string FavoriteDrink => "A&W Root Beer Zero Sugar";
     }
-    
-    internal class InheritHierarchyTests
+
+    internal sealed class InheritHierarchyTests
     {
         [Test]
         public void TestInheritance()
         {
             var request = new ClassB() as IClassB;
-            Assert.IsNotNull(request); 
-            
+            Assert.IsNotNull(request);
+
             var context = FormDataSerializer.Serialize(request) as MultipartFormDataContent;
             Assert.IsNotNull(context);
 
@@ -51,6 +51,6 @@ namespace SerializerTest
 
             Assert.True(concreteContext.Any(field => field.Headers.ContentDisposition.Name == "fav_drink"));
         }
-        
+
     }
 }

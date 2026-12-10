@@ -1,9 +1,9 @@
-﻿namespace TiberHealth.Serializer.Attributes
+namespace TiberHealth.Serializer.Attributes
 {
     [AttributeUsage(AttributeTargets.Field, Inherited = true)]
-    public class EnumSerializedValueAttribute: Attribute, IMultipartAttribute
+    public class EnumSerializedValueAttribute : Attribute, IMultipartAttribute
     {
         public object Value { get; set; }
-        public EnumSerializedValueAttribute(object value) => this.Value = value;
+        public EnumSerializedValueAttribute(object value) => Value = value;
     }
 }

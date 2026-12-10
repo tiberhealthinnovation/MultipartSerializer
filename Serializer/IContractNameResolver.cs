@@ -1,7 +1,7 @@
-﻿namespace TiberHealth.Serializer
+namespace TiberHealth.Serializer
 {
     public interface IContractNameResolver
     {
-        string ConvertName(string propertyHName); 
+        public string ConvertName(string propertyHName);
     }
 }

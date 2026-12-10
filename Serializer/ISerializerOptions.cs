@@ -1,11 +1,11 @@
-﻿namespace TiberHealth.Serializer
+namespace TiberHealth.Serializer
 {
     public interface ISerializerOptions
     {
-        string DefaultDateFormat { get; set; }
+        public string DefaultDateFormat { get; set; }
 
-        IContractNameResolver DefaultNameResolver { get; set; }
-        IContractNameResolver PropertyNameResolver { get; set; }
-        IContractNameResolver EnumNameResolver { get; set; }
+        public IContractNameResolver DefaultNameResolver { get; set; }
+        public IContractNameResolver PropertyNameResolver { get; set; }
+        public IContractNameResolver EnumNameResolver { get; set; }
     }
 }

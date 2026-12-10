@@ -1,25 +1,25 @@
-﻿namespace TiberHealth.Serializer
+namespace TiberHealth.Serializer
 {
     public abstract class SerializerBase<TObject> : ISerializer
     {
         protected TObject Value { get; }
         protected abstract HttpContent[] Content();
 
-        protected SerializerBase(TObject value) => this.Value = value;
+        protected SerializerBase(TObject value) => Value = value;
 
-        public virtual HttpContent[] ToContent() => this.Content()?.Where(item => item != null).ToArray();
+        public virtual HttpContent[] ToContent() => Content()?.Where(item => item != null).ToArray();
 
-        protected Type PropertyType => typeof(TObject) == typeof(object) ? this.Value.GetType() : typeof(TObject);
+        protected Type PropertyType => typeof(TObject) == typeof(object) ? Value.GetType() : typeof(TObject);
 
-        protected bool IsClass => this.PropertyType.IsClass;
-        protected bool IsEnum => this.PropertyType.IsEnum;
+        protected bool IsClass => PropertyType.IsClass;
+        protected bool IsEnum => PropertyType.IsEnum;
 
-        protected IEnumerable<PropertyInfo> Properties => this.GetProperties(this.PropertyType);
+        protected IEnumerable<PropertyInfo> Properties => GetProperties(PropertyType);
 
         private IEnumerable<PropertyInfo> GetProperties(Type type)
         {
             var properties = new Dictionary<string, PropertyInfo>();
-            this.GetProperties(properties, type);
+            GetProperties(properties, type);
             return properties.OrderBy(item => item.Key).Select(item => item.Value).Where(item => item != null).ToArray();
         }
 
@@ -27,15 +27,16 @@
         {
             foreach (var property in type.GetProperties())
             {
-                if (activeProperties.ContainsKey(property.Name)) {
-                    this.SwapProperties(activeProperties, property);
+                if (activeProperties.ContainsKey(property.Name))
+                {
+                    SwapProperties(activeProperties, property);
                     continue;
                 }
 
                 activeProperties.Add(property.Name, property);
             }
 
-            type.GetInterfaces().ToList().ForEach(item => this.GetProperties(activeProperties, item));                
+            type.GetInterfaces().ToList().ForEach(item => GetProperties(activeProperties, item));
         }
 
         private void SwapProperties(Dictionary<string, PropertyInfo> properties, PropertyInfo property)
@@ -50,34 +51,34 @@
             if (currentCustom.Count() > 0) return;
             if (propertyCustom.Count() == 0) return;
 
-            properties[property.Name] = property;           
+            properties[property.Name] = property;
         }
 
         private MultipartAttribute MultipartAttribute =>
-            this.PropertyType
+            PropertyType
                 .GetCustomAttributes()
                 .OfType<MultipartAttribute>()
                 .SingleOrDefault();
 
         private TAttribute GetAttribute<TAttribute>() where TAttribute : Attribute =>
-            this.PropertyType.GetCustomAttribute<TAttribute>();
+            PropertyType.GetCustomAttribute<TAttribute>();
 
-        protected bool IsType<TType>() => this.PropertyType.IsType<TType>();
-        protected bool IsNotType<TType>() => !this.IsType<TType>();
+        protected bool IsType<TType>() => PropertyType.IsType<TType>();
+        protected bool IsNotType<TType>() => !IsType<TType>();
 
         protected string DetermineName(PropertyInfo property, IContractNameResolver nameResolver)
         {
             var multipartName =
                 property?.MultipartName(() =>
-                    this.MultipartAttribute?.Name ??
-                    this.GetAttribute<Newtonsoft.Json.JsonPropertyAttribute>()?.PropertyName ??
-                    this.GetAttribute<System.Text.Json.Serialization.JsonPropertyNameAttribute>()?.Name
+                    MultipartAttribute?.Name ??
+                    GetAttribute<Newtonsoft.Json.JsonPropertyAttribute>()?.PropertyName ??
+                    GetAttribute<System.Text.Json.Serialization.JsonPropertyNameAttribute>()?.Name
                 );
 
             // If JsonProperty of Multipart attributes are set for the field - they take ownership
             if (!string.IsNullOrWhiteSpace(multipartName)) return multipartName;
 
-            return nameResolver?.ConvertName(property.Name) ?? property.Name;            
+            return nameResolver?.ConvertName(property.Name) ?? property.Name;
         }
     }
 }

@@ -2,7 +2,7 @@ namespace SerializerTest
 {
     public class DateSerializerTest
     {
-        internal class TestObject
+        internal sealed class TestObject
         {
             [Multipart("formatted-date", DateTimeFormat = "yyyy-MM-dd HH:mm:ss")] public DateTime FormattedDateTime { get; set; }
             [JsonProperty("normal-date")] public DateTime NormalDateTime { get; set; }

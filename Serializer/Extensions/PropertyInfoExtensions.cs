@@ -1,4 +1,4 @@
-﻿namespace TiberHealth.Serializer.Extensions
+namespace TiberHealth.Serializer.Extensions
 {
     public static class PropertyInfoExtensions
     {
@@ -67,7 +67,7 @@
         /// <typeparam name="TAttribute">Attribute to find</typeparam>
         /// <param name="property">The property to check</param>
         /// <returns>True/False indicating if the property was found</returns>
-        public static bool HasCustomAttribute<TAttribute>(this PropertyInfo property) where TAttribute: Attribute => property.HasCustomAttribute<TAttribute>(out _);
+        public static bool HasCustomAttribute<TAttribute>(this PropertyInfo property) where TAttribute : Attribute => property.HasCustomAttribute<TAttribute>(out _);
 
         /// <summary>
         /// Checks the property for a custom attribute

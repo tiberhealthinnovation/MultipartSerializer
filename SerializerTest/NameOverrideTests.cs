@@ -9,7 +9,7 @@ namespace SerializerTest
             ValueTwo
         }
 
-        internal class TestClass
+        internal sealed class TestClass
         {
             public int FieldA => 7;
             public string FieldB => "Test field B";
